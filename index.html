@@ -1,0 +1,118 @@
+
+<h2 class="sr-only">Bespoke Marketplace interactive analytics dashboard in Bricolage Grotesque — four tabs covering overview, Phase 1 risk model, Phase 2 hub, and Phase 3 expansion.</h2>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+.bspk-wrap{font-family:'Bricolage Grotesque',var(--font-sans),sans-serif;}
+.bspk-nav{display:flex;gap:3px;margin-bottom:1.5rem;padding:4px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);}
+.bspk-tab{flex:1;padding:9px 6px;font-size:11.5px;font-weight:600;text-align:center;cursor:pointer;border:none;border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);transition:all 0.15s;font-family:'Bricolage Grotesque',var(--font-sans),sans-serif;letter-spacing:.01em;}
+.bspk-tab.active{background:#2a1760;color:#c8e825;}
+.bspk-tab:hover:not(.active){background:var(--color-background-tertiary);color:var(--color-text-primary);}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem;}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 16px;}
+.kpi.hero{background:#2a1760;}
+.kpi-lbl{font-size:10.5px;font-weight:600;color:var(--color-text-secondary);margin:0 0 5px;text-transform:uppercase;letter-spacing:.07em;}
+.kpi.hero .kpi-lbl{color:rgba(200,232,37,.6);}
+.kpi-val{font-size:24px;font-weight:700;color:var(--color-text-primary);margin:0;line-height:1.1;}
+.kpi.hero .kpi-val{color:#c8e825;}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem;}
+.chart-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;}
+.ctitle{font-size:10.5px;font-weight:600;color:var(--color-text-secondary);margin:0 0 .875rem;text-transform:uppercase;letter-spacing:.07em;}
+.accentbar{width:28px;height:3px;background:#c8e825;border-radius:2px;margin-bottom:7px;}
+.ph{font-size:18px;font-weight:700;color:var(--color-text-primary);margin:0 0 3px;}
+.ps{font-size:13px;color:var(--color-text-secondary);margin:0 0 1.25rem;line-height:1.6;}
+.insight{background:var(--color-background-secondary);border-left:3px solid #c8e825;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:11px 14px;margin-top:.875rem;font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;}
+.two-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem;}
+.path{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;}
+.path-badge{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin:0 0 7px;}
+.path-title{font-size:14px;font-weight:600;color:var(--color-text-primary);margin:0 0 7px;}
+.path-body{font-size:12.5px;color:var(--color-text-secondary);margin:0;line-height:1.6;}
+.tc{display:none;}.tc.active{display:block;}
+</style>
+
+<div class="bspk-wrap">
+<nav class="bspk-nav" role="tablist">
+  <button class="bspk-tab active" onclick="bTab('ov',this)" role="tab">Overview</button>
+  <button class="bspk-tab" onclick="bTab('p1',this)" role="tab">Phase 1 · Risk model</button>
+  <button class="bspk-tab" onclick="bTab('p2',this)" role="tab">Phase 2 · Hub</button>
+  <button class="bspk-tab" onclick="bTab('p3',this)" role="tab">Phase 3 · Expand</button>
+</nav>
+
+<div id="tc-ov" class="tc active">
+  <div class="accentbar"></div><p class="ph">Platform overview</p>
+  <p class="ps">Bespoke has a retention crisis driven by last-mile delivery failures — not product quality.</p>
+  <div class="kpi-row">
+    <div class="kpi hero"><p class="kpi-lbl">Buyer return rate</p><p class="kpi-val">3.1%</p></div>
+    <div class="kpi"><p class="kpi-lbl">Avg product rating</p><p class="kpi-val">4.1★</p></div>
+    <div class="kpi"><p class="kpi-lbl">Artisan on-time</p><p class="kpi-val">95.3%</p></div>
+    <div class="kpi"><p class="kpi-lbl">Platform GMV</p><p class="kpi-val">$13.6M</p></div>
+  </div>
+  <div class="grid2">
+    <div class="chart-card"><p class="ctitle">Rating: on-time vs 7+ days late</p><div style="position:relative;height:210px;"><canvas id="c-rating" role="img" aria-label="On-time 4.29 stars vs 7-plus days late 1.70 stars">On-time: 4.29★, Late: 1.70★</canvas></div></div>
+    <div class="chart-card"><p class="ctitle">Where delivery breaks down</p><div style="position:relative;height:210px;"><canvas id="c-stage" role="img" aria-label="Artisan 95.3%, carrier variance 85%, NE last mile 51%">Stage breakdown</canvas></div></div>
+  </div>
+  <div class="insight">When a delivery arrives 7+ days late, 70% of buyers leave a 1-star review — regardless of product quality. Artisans are not the problem. Carrier infrastructure is.</div>
+</div>
+
+<div id="tc-p1" class="tc">
+  <div class="accentbar"></div><p class="ph">Phase 1 · Intelligent delivery risk triage</p>
+  <p class="ps">0–6 months · Random Forest classifier flags at-risk shipments at checkout, before anything ships.</p>
+  <div class="kpi-row">
+    <div class="kpi hero"><p class="kpi-lbl">Model AUC-ROC</p><p class="kpi-val">0.77</p></div>
+    <div class="kpi"><p class="kpi-lbl">Avg precision</p><p class="kpi-val">0.25</p></div>
+    <div class="kpi"><p class="kpi-lbl">vs logistic reg</p><p class="kpi-val">+0.06</p></div>
+    <div class="kpi"><p class="kpi-lbl">Positive class rate</p><p class="kpi-val">~7%</p></div>
+  </div>
+  <div class="chart-card"><p class="ctitle">Feature importances — top 5 predictors</p><div style="position:relative;height:235px;"><canvas id="c-feat" role="img" aria-label="distance_km 28%, shipping_cost 18%, item_weight_g 14%, same_state 12%, purchase_month 9%">Feature importances</canvas></div></div>
+  <div class="insight">Distance dominates — the model doesn't need product or buyer data to predict failures. Geography tells the story, which directly motivates the Phase 2 hub decision.</div>
+</div>
+
+<div id="tc-p2" class="tc">
+  <div class="accentbar"></div><p class="ph">Phase 2 · Regional fulfillment hub — Maceió, Alagoas</p>
+  <p class="ps">6–18 months · Demand-weighted centroid analysis identifies the optimal Northeast hub location.</p>
+  <div class="kpi-row">
+    <div class="kpi hero"><p class="kpi-lbl">Delivery reduction</p><p class="kpi-val">−5.8d</p></div>
+    <div class="kpi"><p class="kpi-lbl">Rating improvement</p><p class="kpi-val">+0.29★</p></div>
+    <div class="kpi"><p class="kpi-lbl">GMV through lanes</p><p class="kpi-val">15%</p></div>
+    <div class="kpi"><p class="kpi-lbl">NE late rate now</p><p class="kpi-val">51%</p></div>
+  </div>
+  <div class="grid2">
+    <div class="chart-card"><p class="ctitle">Lane late rates — top 5 corridors</p><div style="position:relative;height:225px;"><canvas id="c-lanes" role="img" aria-label="SP→MA 62%, SP→CE 58%, SP→PA 55%, SP→BA 41%, SP→RJ 35%">Lane late rates</canvas></div></div>
+    <div class="chart-card"><p class="ctitle">Hub candidate — delivery reduction</p><div style="position:relative;height:225px;"><canvas id="c-hub" role="img" aria-label="Maceio 5.8 days, Aracaju 5.3, Recife 4.9, Salvador 4.2">Hub comparison</canvas></div></div>
+  </div>
+  <div class="chart-card"><p class="ctitle">Average delivery days by lane (current)</p><div style="position:relative;height:175px;"><canvas id="c-days" role="img" aria-label="SP→MA 19d, SP→CE 17d, SP→PA 18d, SP→BA 14d, SP→RJ 12d">Delivery days</canvas></div></div>
+</div>
+
+<div id="tc-p3" class="tc">
+  <div class="accentbar"></div><p class="ph">Phase 3 · Network expansion optionality</p>
+  <p class="ps">18–36 months · Use pilot data — not projections — to choose: 5-hub network or carrier renegotiation.</p>
+  <div class="chart-card">
+    <p class="ctitle">Marginal distance reduction per additional hub (km)</p>
+    <div style="position:relative;height:265px;"><canvas id="c-elbow" role="img" aria-label="1 hub 85km, 2 hubs 55km, elbow at 5 hubs 12km, then 7 and 4km">Elbow curve</canvas></div>
+    <div class="insight">Elbow at 5 hubs — beyond this, each additional hub reduces average buyer distance by less than 10 km, insufficient to justify operational complexity.</div>
+  </div>
+  <div class="two-paths">
+    <div class="path"><p class="path-badge" style="color:#534AB7;">Path A</p><p class="path-title">Expand to 5 hubs</p><p class="path-body">Full regional coverage. Beyond hub 5, returns don't justify cost. Use if Maceió pilot shows strong GMV lift and operational feasibility.</p></div>
+    <div class="path"><p class="path-badge" style="color:#1D9E75;">Path B</p><p class="path-title">Renegotiate carriers</p><p class="path-body">Use Maceió pilot data as leverage. Hub success proves carrier SLAs are the bottleneck — negotiate from strength, not hope.</p></div>
+  </div>
+  <div class="insight" style="margin-top:1rem;">Mercado Livre followed this exact trajectory — marketplace → shipping aggregator → regional fulfillment. Bespoke doesn't need to invent the playbook; it needs to execute at appropriate scale.</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const BG='Bricolage Grotesque,sans-serif';
+const PU='#7F77DD',PUL='rgba(175,169,236,.5)',LM='#c8e825',RD='#E24B4A',AM='#BA7517',GN='#1D9E75';
+const dk=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches;
+const gridC=dk?'rgba(255,255,255,.07)':'rgba(0,0,0,.07)';
+const tC=dk?'#9E9C96':'#73726c';
+const tf={size:11,family:BG};
+function bo(ex={}){return Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf}},y:{grid:{color:gridC},ticks:{color:tC,font:tf}}}},ex);}
+new Chart(document.getElementById('c-rating'),{type:'bar',data:{labels:['On-time','7+ days late'],datasets:[{data:[4.29,1.70],backgroundColor:[PU,RD],borderRadius:6,barPercentage:.45}]},options:bo({scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf}},y:{min:0,max:5,grid:{color:gridC},ticks:{color:tC,font:tf}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw.toFixed(2)} stars`}}}})});
+new Chart(document.getElementById('c-stage'),{type:'bar',data:{labels:['Artisan on-time','Carrier variance','NE last mile'],datasets:[{data:[95.3,85,51],backgroundColor:[GN,RD,AM],borderRadius:6,barPercentage:.5}]},options:bo({scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf,maxRotation:0}},y:{min:0,max:110,grid:{color:gridC},ticks:{color:tC,font:tf,callback:v=>v+'%'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw}%`}}}})});
+new Chart(document.getElementById('c-feat'),{type:'bar',data:{labels:['distance_km','shipping_cost','item_weight_g','same_state','purchase_month'],datasets:[{data:[28,18,14,12,9],backgroundColor:[LM,PU,PU,PU,PU],borderRadius:5,barPercentage:.6}]},options:bo({indexAxis:'y',scales:{x:{min:0,max:34,grid:{color:gridC},ticks:{color:tC,font:tf,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:tC,font:{size:11,family:'Courier New,monospace'}}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw}%`}}}})});
+new Chart(document.getElementById('c-lanes'),{type:'bar',data:{labels:['SP→MA','SP→CE','SP→PA','SP→BA','SP→RJ'],datasets:[{data:[62,58,55,41,35],backgroundColor:[RD,RD,RD,AM,AM],borderRadius:6,barPercentage:.6}]},options:bo({scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf}},y:{min:0,max:80,grid:{color:gridC},ticks:{color:tC,font:tf,callback:v=>v+'%'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw}% late rate`}}}})});
+new Chart(document.getElementById('c-hub'),{type:'bar',data:{labels:['Maceió ✓','Aracaju','Recife','Salvador'],datasets:[{data:[5.8,5.3,4.9,4.2],backgroundColor:[LM,'rgba(150,148,142,.35)','rgba(150,148,142,.35)','rgba(150,148,142,.35)'],borderRadius:6,barPercentage:.55}]},options:bo({scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf}},y:{min:0,max:7,grid:{color:gridC},ticks:{color:tC,font:tf,callback:v=>v+'d'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` −${c.raw} days`}}}})});
+new Chart(document.getElementById('c-days'),{type:'bar',data:{labels:['SP→MA','SP→CE','SP→PA','SP→BA','SP→RJ'],datasets:[{data:[19,17,18,14,12],backgroundColor:PU,borderRadius:6,barPercentage:.55}]},options:bo({scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf}},y:{min:0,max:22,grid:{color:gridC},ticks:{color:tC,font:tf,callback:v=>v+'d'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} days avg`}}}})});
+new Chart(document.getElementById('c-elbow'),{type:'bar',data:{labels:['1 hub','2 hubs','3 hubs','4 hubs','5 hubs','6 hubs','7 hubs'],datasets:[{data:[85,55,35,20,12,7,4],backgroundColor:[PU,PU,PU,PU,PU,'rgba(150,148,142,.35)','rgba(150,148,142,.35)'],borderRadius:6,barPercentage:.65}]},options:bo({scales:{x:{grid:{color:gridC},ticks:{color:tC,font:tf}},y:{min:0,max:100,grid:{color:gridC},ticks:{color:tC,font:tf,callback:v=>v+' km'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} km reduction`}}}})});
+function bTab(id,btn){document.querySelectorAll('.tc').forEach(e=>e.classList.remove('active'));document.getElementById('tc-'+id).classList.add('active');document.querySelectorAll('.bspk-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+</script>
